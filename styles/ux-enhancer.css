@@ -1,0 +1,70 @@
+/* --- CUSTOM CURSOR --- */
+body {
+    cursor: none !important;
+}
+* {
+    cursor: none !important;
+}
+a, button, input, textarea, .magnetic, .pc-card-compact, .exp-card, .btn {
+    cursor: none !important;
+}
+
+.custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px var(--primary-pink);
+    /* No transition for the dot so it sticks perfectly to the mouse */
+}
+
+.custom-cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--primary-pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Hovering state */
+.custom-cursor-outline.hovering {
+    width: 60px;
+    height: 60px;
+    background-color: transparent;
+    opacity: 0.8;
+}
+
+/* Revert to default cursor on mobile devices */
+@media (max-width: 1024px) {
+    body, a, button, input, textarea, .magnetic, .pc-card-compact, .exp-card {
+        cursor: auto;
+    }
+    .custom-cursor-dot, .custom-cursor-outline {
+        display: none !important;
+    }
+}
+
+/* --- SCROLL REVEAL --- */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
