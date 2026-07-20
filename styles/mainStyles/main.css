@@ -82,3 +82,13 @@
         padding: 0 12%; /* Mismo padding que tenías */
     }
 }
+
+/* --- SCROLL SNAPPING --- */
+html {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+}
+
+.ui-layer {
+    scroll-snap-align: start;
+}

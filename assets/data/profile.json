@@ -3,7 +3,7 @@
     "nombres": ["César Aarón Perales Rosales"],
     "tagline": "Computer Science Student & Systems Architect",
     "descripcionCorta": "Computer Science undergraduate specializing in algorithmic optimization, systems design, and computational graphics. Dedicated to architecting scalable solutions and disseminating complex technical concepts through academic instruction.",
-    "fotoPerfil": "/perfil.jpg",
+    "fotoPerfil": "/assets/images/perfil_nuevo.png",
     "contactMeButton": "Contact Me",
     "downloadCVButton": "Download CV"
   },
@@ -63,6 +63,19 @@
     ],
     "trabajos": [
       {
+        "empresa": "Bimarket",
+        "cargo": "Lead Fullstack Developer",
+        "periodo": "Present",
+        "descripcion": "Currently organizing and leading the development team, restructuring the architecture, and pivoting the product. Deployed front-end and back-end services using Railway.",
+        "logo": "assets/images/projects/bimarket_logo.png",
+        "stack": ["React", "Three.js", "Node.js", "Redis", "Railway"],
+        "hitos": [
+          "Architected and deployed full-stack services via Railway.",
+          "Implemented a Redis queue system for asynchronous 3D sprite generation.",
+          "Developed a dual 3D preview system: a partial sprite-based preview and a real-time 3D preview utilizing OBJ models and Three.js."
+        ]
+      },
+      {
         "empresa": "BenjiOr",
         "cargo": "Software Developer",
         "periodo": "2023 - 2025",
@@ -88,18 +101,6 @@
         ]
       },
       {
-        "empresa": "Haramara",
-        "cargo": "Full Stack Developer",
-        "periodo": "2024 - 2025",
-        "descripcion": "Developed a web application for the reservation, purchase, and sale of aquatic activities.",
-        "stack": ["Next.js", "Node.js", "Tailwind CSS", "OVH Cloud"],
-        "hitos": [
-          "Implemented a robust booking and reservation system.",
-          "Designed a complex, responsive front-end interface using Next.js.",
-          "Integrated a User-Enterprise model for activity management."
-        ]
-      },
-      {
         "empresa": "Cults - Sketchfab",
         "cargo": "3D Modeler",
         "periodo": "2021 - 2022",
@@ -110,6 +111,18 @@
           "Created commercial-grade 3D assets for the Cults platform.",
           "Optimized topology for additive manufacturing (3D printing) and web rendering.",
           "Achieved consistent sales volume for various models on the platform."
+        ]
+      },
+      {
+        "empresa": "Haramara",
+        "cargo": "Full Stack Developer",
+        "periodo": "2024 - 2025",
+        "descripcion": "Developed a web application for the reservation, purchase, and sale of aquatic activities.",
+        "stack": ["Next.js", "Node.js", "Tailwind CSS", "OVH Cloud"],
+        "hitos": [
+          "Implemented a robust booking and reservation system.",
+          "Designed a complex, responsive front-end interface using Next.js.",
+          "Integrated a User-Enterprise model for activity management."
         ]
       }
     ]
