@@ -16,7 +16,7 @@
             "secondaryLabel": "GitHub",
             "secondaryUrl": "https://github.com/CdeCasurpie/CS5351-acj",
             "jsonFile": "geojac.json",
-            "coverImage": "./assets/images/projects/research/geojac.svg",
+            "coverImage": "./assets/images/projects/research/geojac.png",
             "coverAlt": "GeoJAC’s original and topologically simplified example graphs, shown side by side"
         },
         {
@@ -73,7 +73,7 @@
             "secondaryLabel": "GitHub",
             "secondaryUrl": "https://github.com/CdeCasurpie/minecraft-procedural-world-generation",
             "jsonFile": "minecraft_world_generation.json",
-            "coverImage": "./assets/images/projects/research/minecraft.webp",
+            "coverImage": "./assets/images/projects/research/minecraft-world.png",
             "coverAlt": "Predicted terrain in the project’s interactive three-dimensional explorer"
         },
         {
