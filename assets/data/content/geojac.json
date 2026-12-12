@@ -1,0 +1,79 @@
+{
+  "authors": [
+    "Alejandro Calizaya",
+    "César Perales",
+    "Jerimy Sandoval"
+  ],
+  "skills": [
+    "C++",
+    "Python",
+    "CGAL",
+    "pybind11",
+    "Graph algorithms",
+    "Spatial queries"
+  ],
+  "content": [
+    {
+      "type": "header",
+      "content": "Problem"
+    },
+    {
+      "type": "text",
+      "content": "Detailed street networks are costly to query, render, and analyze. Simplifying them should not erase important attributes such as speed limits or street names."
+    },
+    {
+      "type": "header",
+      "content": "Methodology"
+    },
+    {
+      "type": "text",
+      "content": "GeoJAC separates topology and semantic metadata, tracks edge lineage during simplification, and uses a CGAL-backed spatial index for point-to-network assignment."
+    },
+    {
+      "type": "header",
+      "content": "My Contributions"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Designed semantic preservation mechanisms and implemented adaptive Douglas–Peucker simplification.",
+        "Developed Voronoi-based spatial query and event association methods.",
+        "Co-designed semantic and topological preservation metrics and led initial technical development.",
+        "Contributed to comparative evaluation against neatnet on networks from Lima and São Paulo."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Experimental Results"
+    },
+    {
+      "type": "text",
+      "content": "The collaborative project produced a publicly installable Python package. The cover is a qualitative before-and-after run of the repository’s example graph, not an urban-network benchmark."
+    },
+    {
+      "type": "header",
+      "content": "Limitations"
+    },
+    {
+      "type": "text",
+      "content": "The qualitative example does not establish a compression rate, runtime improvement, or superiority over neatnet. No peer-reviewed publication is claimed."
+    },
+    {
+      "type": "header",
+      "content": "Collaboration"
+    },
+    {
+      "type": "text",
+      "content": "Independent, faculty-invited academic collaboration at UTEC. The repository acknowledges Eric Javier Biagioli and Germain García Zanabria as thesis advisors."
+    },
+    {
+      "type": "header",
+      "content": "Installation"
+    },
+    {
+      "type": "code",
+      "content": "pip install geojac"
+    }
+  ],
+  "resources": []
+}

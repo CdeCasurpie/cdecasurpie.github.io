@@ -25,7 +25,8 @@ export class HeroSection {
                 <div class="hero-name">
                     <h1>${this.personal.nombres[0]}<br>${this.personal.nombres[1] || ''}</h1>
                     
-                    <h2>${this.personal.tagline.toUpperCase()}</h2>
+                    <h2>${this.personal.tagline}</h2>
+                    <p class="hero-introduction">${this.personal.introduccion}</p>
                     
                     <div id="dynamic-text-container" class="dynamic-text"></div>
 
@@ -34,8 +35,8 @@ export class HeroSection {
                     </div>
 
                     <div class="hero-actions">
-                        <a href="#contacto" class="btn btn-primary">${this.personal.contactMeButton || 'Contact Me'}</a>
-                        <button id="btn-download-cv" class="btn btn-outline">${this.personal.downloadCVButton || 'Download CV'}</button>
+                        <a href="#projects" class="btn btn-primary">View Research Projects</a>
+                        ${this.personal.cvUrl ? `<a href="${this.personal.cvUrl}" class="btn btn-outline" download>Download CV</a>` : ''}
                     </div>
                 </div>
             </div>
@@ -50,7 +51,7 @@ export class HeroSection {
             <div class="profile-container" id="profile">
                 <img src="${this.personal.fotoPerfil}" alt="${this.personal.nombres[0]}" class="profile-img">
             </div>
-            <div class="scroll-indicator">↓</div>
+            <a class="scroll-indicator" href="#about" aria-label="Scroll to About">↓</a>
         `;
     }
 
@@ -69,7 +70,7 @@ export class HeroSection {
     mount() {
         // Lógica de Parallax de la foto (Solo si existe en el DOM)
         const profile = document.getElementById('profile');
-        if (profile) {
+        if (profile && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
             document.addEventListener('mousemove', (e) => {
                 const x = (window.innerWidth / 2 - e.clientX) / 40;
                 const y = (window.innerHeight / 2 - e.clientY) / 40;
@@ -77,19 +78,5 @@ export class HeroSection {
             });
         }
 
-        const downloadCVBtn = document.getElementById('btn-download-cv');
-        this.setupDownloadCV(downloadCVBtn);
-        
-        console.log('[HeroSection] Montado logicamente');
-    }
-
-
-    setupDownloadCV(buttonElement) {
-        if (!buttonElement) return;
-
-        buttonElement.addEventListener('click', () => {
-            const cvUrl = this.personal.cvUrl || 'assets/docs/CV_Cesar_Perales.pdf';
-            window.open(cvUrl, '_blank');
-        });
     }
 }

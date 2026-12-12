@@ -29,10 +29,10 @@ nav {
 /* --- ENLACES (Desktop) --- */
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: clamp(.25rem, 1.5vw, 30px);
 }
 
-.nav-links span {
+.nav-links .nav-item {
     color: var(--primary-pink);
     cursor: pointer;
     pointer-events: auto;
@@ -42,7 +42,7 @@ nav {
     padding: 5px 10px;
 }
 
-.nav-links span:hover {
+.nav-links .nav-item:hover {
     text-shadow: 0 0 10px var(--primary-pink);
     color: #fff;
     background: rgba(255, 204, 203, 0.1);
@@ -58,6 +58,8 @@ nav {
     z-index: 102; /* Encima del menú */
     width: 30px;
     padding: 5px; /* Área de click más grande */
+    background: none;
+    border: 0;
 }
 
 .bar {
@@ -115,6 +117,7 @@ nav {
         opacity: 0;
         transform: translateY(-100%); /* Sube un poco para ocultarse */
         pointer-events: none;
+        visibility: hidden;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         
         /* Ocultar desborde para bordes redondos limpios */
@@ -127,9 +130,10 @@ nav {
         display: flex;
         transform: translateY(0); /* Cae suavemente a su lugar */
         pointer-events: auto;
+        visibility: visible;
     }
 
-    .nav-links span {
+    .nav-links .nav-item {
         width: 100%;
         text-align: center;
         padding: 12px 0;
@@ -137,7 +141,7 @@ nav {
         font-size: 1rem;
     }
     
-    .nav-links span:last-child {
+    .nav-links .nav-item:last-child {
         border-bottom: none;
     }
 

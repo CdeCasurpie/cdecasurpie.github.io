@@ -4,59 +4,41 @@ export class AboutContent {
     constructor() {
         this.skills = DataManager.getSkills();
         this.education = DataManager.getEducation();
+        this.about = DataManager.getAbout();
     }
 
     render() {
-        // 1. Generar HTML de Lenguajes
-        const languagesHTML = this.skills.lenguajes.map(lang => `
-            <div class="skill-tag">
-                <i class="${lang.icon}"></i> <span>${lang.name}</span>
-            </div>
-        `).join('');
-
-        // 2. Generar HTML de Sistemas/Topics
-        const systemsHTML = this.skills.herramientas.map(tool => `
-            <div class="skill-tag">
-                <i class="${tool.icon}"></i> <span>${tool.name}</span>
-            </div>
-        `).join('');
-
-        // 3. Generar HTML de Educación (Tomamos el primero)
         const edu = this.education[0];
 
         return `
             <div class="about-grid">
                 <div class="info-card academic-card">
                     <h3 class="card-title">// ACADEMIC_LOG</h3>
+                    ${edu ? `
                     <div class="edu-info">
                         <div class="edu-header">
                             <span class="university">${edu.institucion}</span>
                             <span class="years">${edu.periodo}</span>
                         </div>
                         <p class="degree">${edu.grado}</p>
+                        <p class="skill-item">${edu.status}</p>
                         <ul class="achievements-list">
-                            ${edu.logros.map(logro => `<li>${logro}</li>`).join('')}
+                            ${(edu.academicHighlights || []).map(item => `<li><strong>${item.course}: ${item.grade}</strong></li>`).join('')}
+                            ${edu.gpa ? `<li>Cumulative GPA: ${edu.gpa}</li>` : ''}
                         </ul>
                     </div>
+                    ` : ''}
                 </div>
 
                 <div class="info-card tech-card">
                     <div class="tech-category">
-                        <h4>LANGUAGES</h4>
-                        <div class="tags-container">
-                            ${languagesHTML}
-                        </div>
+                        <h3 class="card-title">// RESEARCH_INTERESTS</h3>
+                        <ul class="achievements-list">
+                            ${(this.about.researchInterests || []).map(item => `<li>${item.title}</li>`).join('')}
+                        </ul>
                     </div>
-
-                    <div class="tech-category">
-                        <h4>TOOLS</h4>
-                        <div class="tags-container">
-                            ${systemsHTML}
-                        </div>
-                    </div>
-                    
-                    <div class="tech-footer">
-                        <span class="os-badge"><i class="fab fa-linux"></i> Arch Linux User</span>
+                    <div class="tags-container" aria-label="Selected technologies">
+                        ${(this.skills.featured || []).map(item => `<span class="skill-tag">${item}</span>`).join('')}
                     </div>
                 </div>
 

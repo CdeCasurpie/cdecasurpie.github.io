@@ -1,0 +1,66 @@
+{
+  "authors": [
+    "César Aarón Perales Rosales",
+    "Melisa Karen Rivera Alagon"
+  ],
+  "skills": [
+    "Python",
+    "Godot",
+    "Inverse kinematics",
+    "Raycasting",
+    "State machines",
+    "Footstep planning"
+  ],
+  "content": [
+    {
+      "type": "header",
+      "content": "Problem"
+    },
+    {
+      "type": "text",
+      "content": "How can a virtual quadruped vary its movement with the terrain without a library of prerecorded animations?"
+    },
+    {
+      "type": "header",
+      "content": "Methodology"
+    },
+    {
+      "type": "text",
+      "content": "Footstep planning, raycasting, inverse kinematics, and a state machine drive terrain-aware locomotion. The original Godot prototype was refined into a documented Python implementation."
+    },
+    {
+      "type": "header",
+      "content": "My Contributions"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Co-designed the locomotion state machine and contributed to terrain-aware behavior and spatial queries.",
+        "Developed procedural tail behavior and contributed to movement and jump trajectories.",
+        "Helped refine the Godot prototype into a documented experimental implementation."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Experimental Results"
+    },
+    {
+      "type": "text",
+      "content": "The controller runs at 120 Hz. All 20 scenarios met their reference expectations, and nine controller tests passed. The controller uses no prerecorded animations."
+    },
+    {
+      "type": "header",
+      "content": "Limitations"
+    },
+    {
+      "type": "text",
+      "content": "These results characterize the controller under the evaluated conditions; they do not constitute biomechanical validation. Run the current interactive demo locally."
+    }
+  ],
+  "resources": [
+    {
+      "label": "Technical report (PDF)",
+      "url": "https://github.com/CdeCasurpie/MISI/blob/HEAD/documento/memoria.pdf"
+    }
+  ]
+}

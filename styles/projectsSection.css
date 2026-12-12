@@ -13,12 +13,14 @@
 
 /* --- GRID DE CARDS (Contenedor) --- */
 .pc-grid-view {
+    --pc-stagger: clamp(.75rem, 4vw, 2.25rem);
     position: relative;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center; /* Cards pegadas a la derecha */
     gap: 40px; /* Más espacio vertical */
+    padding: 1rem .5rem 0; /* Espacio para subir 10px sin tocar el recorte del panel. */
     
     /* Transición suave ida y vuelta */
     transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
@@ -37,7 +39,7 @@
 /* --- TARJETA RECTANGULAR COMPACTA --- */
 .pc-card-compact {
     position: relative;
-    width: 100%;
+    width: calc(100% - var(--pc-stagger));
     max-width: 500px; /* Rectangulares y anchas */
     height: 160px;
     
@@ -59,19 +61,15 @@
 
 /* --- ASIMETRÍA ZIG-ZAG (El "Desfase en X") --- */
 .pc-card-compact:nth-child(3n+1) {
-    margin-right: -10%; /* Pegado a la derecha */
+    margin-inline-start: var(--pc-stagger);
 }
 .pc-card-compact:nth-child(3n+2) {
-    margin-right: 10%; /* MUY a la izquierda */
-}
-.pc-card-compact:nth-child(3n) {
-    margin-right: 0; /* Intermedio */
+    margin-inline-end: var(--pc-stagger);
 }
 
 .pc-card-compact:hover {
     border-color: var(--primary-pink);
     box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.4);
-    transform: translateX(-15px); /* Reacción al hover */
 }
 
 /* Background Image Sutil */
@@ -381,13 +379,13 @@
     }
 
     .pc-grid-view {
+        --pc-stagger: 0px;
         align-items: center;
         gap: 20px;
     }
 
     .pc-card-compact {
         max-width: 90%;
-        margin-right: 0 !important; /* Reset Zig-Zag */
         height: auto; /* Altura flexible */
     }
 
@@ -419,6 +417,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
+    padding: .5rem .75rem 1rem;
     z-index: 5;
     transition: opacity 0.6s ease;
 }
@@ -431,7 +430,8 @@
     background: transparent;
     color: var(--primary-pink);
     border: 1px solid var(--primary-pink);
-    padding: 12px 30px;
+    max-width: 100%;
+    padding: 12px clamp(12px, 4vw, 30px);
     border-radius: 30px;
     font-size: 1rem;
     font-family: var(--text-font);
@@ -565,4 +565,60 @@
 .pc-card-grid-item .pc-tags-row {
     display: flex;
     gap: 10px;
+}
+
+/* Keep the original staggered cards, but let the added summaries wrap. */
+.pc-featured-card, .pc-card-grid-item { height: auto; min-height: 10rem; }
+.pc-featured-card .pc-card-body { min-height: inherit; }
+.pc-featured-card .pc-card-bg-img { opacity: .2; }
+.pc-featured-card:hover .pc-card-bg-img { opacity: .28; }
+.pc-card-title {
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.pc-card-title:hover { text-decoration: underline; }
+.pc-card-summary, .pc-card-evidence { font-size: .83rem; line-height: 1.45; color: #eee; }
+.pc-card-evidence { color: var(--primary-pink); margin-top: .6rem; }
+.pc-card-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.pc-card-links .pc-action-btn { padding: 6px 9px; }
+.pc-tags-row, .pc-detail-actions { flex-wrap: wrap; }
+.pc-block-list { padding-inline-start: 1.25rem; }
+.pc-block-list a { color: var(--primary-pink); }
+
+.pc-component-wrapper { scroll-margin-top: 5rem; }
+html:has(.pc-component-wrapper:is(.view-mode-detail, .view-mode-all)) {
+    scroll-snap-type: none;
+    overflow-anchor: none;
+}
+.pc-all-grid-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.pc-detail-top-bar { padding: .85rem 1.1rem; gap: .7rem; flex-wrap: wrap; }
+.pc-archive-title { color: white; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 2px; }
+.pc-component-wrapper:is(.view-mode-detail, .view-mode-all) {
+    min-height: 0;
+    height: max(22rem, calc(100dvh - 7.5rem));
+}
+.pc-component-wrapper:is(.view-mode-detail, .view-mode-all) .pc-grid-view {
+    position: absolute;
+    inset: 0;
+}
+.pc-component-wrapper.view-mode-detail .pc-all-projects-view { visibility: hidden; }
+.pc-detail-body-content { min-height: 0; overscroll-behavior: contain; }
+
+@media screen and (max-width: 1024px) {
+    .pc-detail-view { position: absolute; margin-top: 0; }
+    .pc-detail-glass-panel { width: 100%; }
+    .pc-big-title { font-size: clamp(1.2rem, 5vw, 2rem); overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 480px) {
+    #projects { padding-inline: 5%; }
+    .pc-featured-card { max-width: 100%; }
 }

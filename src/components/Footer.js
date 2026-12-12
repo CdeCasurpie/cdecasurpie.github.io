@@ -10,8 +10,6 @@ export class Footer {
         this.data = DataManager.getFooterData();
         this.config = this.data.config || {};
         this.social = this.data.social || [];
-
-        console.log(this.data);
     }
 
     render() {

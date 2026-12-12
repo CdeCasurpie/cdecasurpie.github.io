@@ -4,55 +4,52 @@
     "cursorEffect": true
   },
   "navbar": {
-    "logoText": "COMPUTER SCIENTIST | SYSTEMS ENGINEER",
+    "logoText": "COMPUTATIONAL GEOMETRY | RESEARCH ENGINEERING",
     "links": [
-      { "id": "home", "text": "Home", "path": "/#home" },
-      { "id": "about", "text": "About", "path": "/#about" },
-      { "id": "projects", "text": "Projects", "path": "/#projects" },
-      { "id": "experience", "text": "Experience", "path": "/#experience" },
-      { "id": "contacto", "text": "Contact", "path": "/#contacto" }
+      {
+        "id": "home",
+        "text": "Home",
+        "path": "#home"
+      },
+      {
+        "id": "about",
+        "text": "About",
+        "path": "#about"
+      },
+      {
+        "id": "projects",
+        "text": "Research",
+        "path": "#projects"
+      },
+      {
+        "id": "experience",
+        "text": "Experience",
+        "path": "#experience"
+      },
+      {
+        "id": "contacto",
+        "text": "Contact",
+        "path": "#contacto"
+      }
     ]
   },
   "scrollNarrative": [
     {
       "id": "intro",
-      "start": 0.0, 
-      "end": 0.3,
-      "text": [
-        ""
-      ]
+      "text": []
     },
     {
       "id": "about",
-      "start": 0.45,
-      "end": 0.9,
       "text": [
-        "ABOUT ME",
-        "I am César Perales, a Computer Science scholar.",
-        "Synthesizing theoretical design and technology to",
-        "engineer innovative computational solutions,",
-        "specializing in scalable system architectures",
-        "and high-fidelity physical simulations."
+        "About Me"
       ]
     },
     {
       "id": "projects",
-      "start": 1.5,
-      "end": 2.0,
       "text": [
-        "SELECTED PROJECTS",
-        "Modular systems architecture",
-        "and high-efficiency algorithmic optimization.",
-        "From computational geometry libraries",
-        "to advanced mechanics within game engines",
-        "and automated instrumentation tools."
+        "Featured Research & Engineering Projects",
+        "Selected work in geometric simplification, procedural simulation, 3D reconstruction, terrain generation, and hybrid control."
       ]
     }
-  ],
-  "footer": {
-    "copyrightText": "© 2026 César Perales. Engineered with precision and dedication.",
-    "sections": [
-      { "title": "Navigation", "links": ["home", "projects", "about"] }
-    ]
-  }
+  ]
 }

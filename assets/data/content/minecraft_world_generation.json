@@ -1,0 +1,77 @@
+{
+  "authors": [
+    "César Aarón Perales Rosales"
+  ],
+  "skills": [
+    "Python",
+    "JavaScript",
+    "Procedural generation",
+    "Coherent noise",
+    "Density fields",
+    "Biome generation",
+    "Volumetric visualization"
+  ],
+  "content": [
+    {
+      "type": "header",
+      "content": "Problem"
+    },
+    {
+      "type": "text",
+      "content": "How does a deterministic seed become a complex three-dimensional landscape?"
+    },
+    {
+      "type": "header",
+      "content": "Methodology"
+    },
+    {
+      "type": "text",
+      "content": "Query selected terrain, density, climate, and biome stages by seed and coordinates. The atlas visualizes height, biomes, and density at multiple scales. The 3D explorer provides Lambert-shaded meshes and an experimental CPU voxel path tracer."
+    },
+    {
+      "type": "header",
+      "content": "My Contributions"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Reimplemented selected terrain stages and built the 2D atlas and browser-based 3D explorer.",
+        "Compared predictions with reference data from the original game and kept predicted terrain distinct from captured game data."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Experimental Results"
+    },
+    {
+      "type": "text",
+      "content": "Density-derived heights and quart biome IDs matched the reference at all 850 evaluated queries across five seeds."
+    },
+    {
+      "type": "header",
+      "content": "Limitations"
+    },
+    {
+      "type": "text",
+      "content": "This does not establish full chunk parity. The prediction does not reproduce aquifers, structures, or decoration. This is an independent project, not an official Minecraft or Mojang project."
+    },
+    {
+      "type": "image",
+      "url": "./assets/images/projects/research/minecraft-density.webp",
+      "alt": "Cross-section of a predicted terrain density field",
+      "caption": "Density cross-section from WorldLab’s source repository."
+    },
+    {
+      "type": "image",
+      "url": "./assets/images/projects/research/minecraft-atlas.webp",
+      "alt": "Two-dimensional predicted terrain relief atlas",
+      "caption": "Relief visualization from WorldLab’s source repository."
+    }
+  ],
+  "resources": [
+    {
+      "label": "WorldLab validation report",
+      "url": "https://github.com/CdeCasurpie/minecraft-procedural-world-generation/blob/HEAD/reports/Validacion%20WorldLab.md"
+    }
+  ]
+}

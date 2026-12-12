@@ -1,208 +1,197 @@
 {
   "personal": {
-    "nombres": ["César Aarón Perales Rosales"],
-    "tagline": "Computer Science Student & Systems Architect",
-    "descripcionCorta": "Computer Science undergraduate specializing in algorithmic optimization, systems design, and computational graphics. Dedicated to architecting scalable solutions and disseminating complex technical concepts through academic instruction.",
-    "fotoPerfil": "/assets/images/perfil_nuevo.png",
-    "contactMeButton": "Contact Me",
-    "downloadCVButton": "Download CV"
+    "nombres": [
+      "César Aarón Perales Rosales"
+    ],
+    "displayName": "César Perales",
+    "tagline": "Computational Geometry & Research Engineering",
+    "introduccion": "I design geometric algorithms, optimize computational systems, and explore how machine learning can solve geometric problems.",
+    "descripcionCorta": "I’m a Computer Science graduate from UTEC. I build and test geometric algorithms in C++ and Python.",
+    "fotoPerfil": "./assets/images/perfil_nuevo.png",
+    "cvUrl": "./assets/docs/CV_Cesar_Perales_Research.pdf"
   },
   "sobreMi": {
-    "mision": "My objective is to bridge the gap between theoretical computer science and practical application to engineer efficient, scalable systems, while simultaneously fostering intellectual growth in others through mentorship and innovative technical development.",
-    "parrafos": [
-      "I am a Computer Science student at UTEC with a rigorous foundation in algorithms, data structures, and software architecture. My academic and professional focus lies at the intersection of theoretical computation and practical system implementation, with a specialization in computational graphics and simulation modeling.",
-      "In addition to software engineering, I actively serve as a Teaching Assistant and private instructor, guiding students through advanced topics such as algorithm analysis, complex data structures, and system design. I advocate for a constructionist learning methodology; my portfolio evidences this through projects ranging from physics simulators to comprehensive full-stack architectures."
-    ],
-    "enseñanza": "Instruction serves as a mechanism to solidify theoretical mastery. In my capacity as a Teaching Assistant for Data Structures & Algorithms at UTEC, I have developed pedagogical methodologies to render abstract concepts tangible through visualization and interactive demonstrations."
+    "researchInterests": [
+      {
+        "title": "Computational Geometry",
+        "description": "Spatial queries, graph simplification, and 3D registration."
+      },
+      {
+        "title": "High-Performance Computing",
+        "description": "Algorithm optimization, GPU computing, and distributed processing."
+      },
+      {
+        "title": "Machine Learning for Geometry",
+        "description": "Learned representations and hybrid geometric–neural methods."
+      }
+    ]
   },
   "educacion": [
     {
       "institucion": "Universidad de Ingeniería y Tecnología (UTEC)",
-      "grado": "B.S. in Computer Science (In Progress)",
-      "periodo": "2023 - Present",
+      "grado": "Computer Science Graduate",
+      "periodo": "2022–2026",
       "ubicacion": "Lima, Peru",
+      "status": "Professional degree thesis in progress.",
+      "gpa": "16.29/20",
+      "academicHighlights": [
+        {
+          "course": "Computational Geometry",
+          "grade": "20/20"
+        },
+        {
+          "course": "Computer Graphics",
+          "grade": "20/20"
+        }
+      ],
       "logros": [
-        "Upper Fifth (Top 20%) - GPA: 3.8/4.0",
-        "Distinguished Project: Algorithmic optimization for map allocation utilizing CGAL"
+        "Frequently ranked in the top 20%; reached the top 10% in one term.",
+        "Talent Scholarship: 30% tuition scholarship based on academic merit.",
+        "First place in UTEC’s Computer Graphics project competition."
+      ],
+      "coursework": [
+        "Compilers (19/20)",
+        "Algorithm Design and Analysis (16/20)",
+        "Deep Learning",
+        "Computer Vision",
+        "Computer Architecture",
+        "3D Graphics"
+      ],
+      "languages": [
+        "Spanish: Native",
+        "English: B2 (TOEFL assessment); completed advanced English studies at Británico"
       ]
     }
   ],
   "experiencia": {
-    "titulo": "Professional Trajectory",
-    "docenciaTitulo": "Academic Instructer",
+    "docenciaTitulo": "Research & Mentoring",
     "trabajosTitulo": "Professional Experience",
     "docencia": [
       {
-        "id": "caps",
-        "empresa": "CAPS - UTEC",
-        "cargo": "Private Instructor / Academic Tutor",
-        "periodo": "January 2025 - December 2025",
-        "descripcion": "Provided specialized instruction to students in programming and web development, both within the CAPS framework and independently. Focused on establishing an inclusive, rigorous learning environment, tailoring pedagogical strategies to individual student requirements.",
-        "logo": "https://static.wixstatic.com/media/2d543e_fb5ff8f60e094a4aa5a200d16a7b3cf5~mv2.png/v1/fill/w_282,h_218,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CAPS.png",
-        "stack": ["Algorithm Design", "Python", "Database Systems"],
-        "hitos": [
-          "Developed comprehensive curricular materials for programming advisory sessions.",
-          "Expanded student base significantly through peer recommendations and academic results."
+        "cargo": "Research Collaborator / Core Contributor",
+        "empresa": "GeoJAC · UTEC",
+        "descripcion": "Independent, faculty-invited academic collaboration on semantic street-network simplification, spatial queries, and experimental evaluation.",
+        "stack": [
+          "C++",
+          "Python",
+          "CGAL"
         ]
       },
       {
-        "id": "superprof",
-        "empresa": "FREELANCE",
-        "subtitulo": "<superprof>",
-        "cargo": "Private Instructor",
-        "periodo": "2022 - Present",
-        "descripcion": "Since 2022, I have provided private instruction in programming and web development across various proficiency levels. My methodology centers on adapting curricula to individual learning curves, fostering both theoretical understanding and practical application.",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-tgUHvmTrZOMI7oLXBkPAUieru7eaC8qeQ&s",
-        "stack": ["Python", "Advanced Algorithms", "Data Structures", "Computer Graphics"],
-        "hitos": [
-          "Successfully mentored over 50 students.",
-          "Designed personalized study plans tailored to specific academic goals.",
-          "Maintained a high retention rate and student satisfaction score."
+        "cargo": "Academic Mentor & Computer Science Tutor",
+        "empresa": "CAPS-UTEC & Private Sessions",
+        "descripcion": "Approximately three years of academic mentoring and private instruction in programming, data structures, algorithm design and analysis, and computer architecture.",
+        "stack": [
+          "Algorithm Design",
+          "Data Structures",
+          "Computer Architecture"
         ]
       }
     ],
     "trabajos": [
       {
-        "empresa": "Bimarket",
-        "cargo": "Lead Fullstack Developer",
-        "periodo": "Present",
-        "descripcion": "Currently organizing and leading the development team, restructuring the architecture, and pivoting the product. Deployed front-end and back-end services using Railway.",
-        "logo": "assets/images/projects/bimarket_logo.png",
-        "stack": ["React", "Three.js", "Node.js", "Redis", "Railway"],
-        "hitos": [
-          "Architected and deployed full-stack services via Railway.",
-          "Implemented a Redis queue system for asynchronous 3D sprite generation.",
-          "Developed a dual 3D preview system: a partial sprite-based preview and a real-time 3D preview utilizing OBJ models and Three.js."
-        ]
+        "cargo": "Startup Contributor",
+        "empresa": "BIMarket360",
+        "url": "https://www.bimarket360.com/",
+        "descripcion": "Contributed to growth marketing and web platform development, including frontend and backend work.",
+        "featured": true,
+        "logo": "assets/images/projects/bimarket_logo.png"
       },
       {
-        "empresa": "BenjiOr",
         "cargo": "Software Developer",
-        "periodo": "2023 - 2025",
-        "descripcion": "Engineered multiple web, desktop, and mobile solutions for enterprise use, including a comprehensive inventory and sales management system.",
-        "stack": ["JavaScript", "HTML/CSS", "Python", "Flask", "SQLite"],
-        "hitos": [
-          "Architected a full-stack inventory and sales management system.",
-          "Optimized system performance utilizing advanced programming paradigms.",
-          "Developed cross-platform desktop and mobile applications to meet business requirements."
+        "empresa": "BenjiOr",
+        "descripcion": "Developed expense tracking and reporting automation using Python and SQLite.",
+        "stack": [
+          "Python",
+          "SQLite"
         ]
       },
       {
-        "empresa": "Mastery Five",
-        "cargo": "Full Stack Developer",
-        "periodo": "2023 - 2024",
-        "descripcion": "Contributed to the full-stack development lifecycle of a productivity and time-management software suite.",
-        "logo": "assets/images/projects/logo-masteryfive.svg",
-        "stack": ["Next.js", "Tailwind CSS", "Google Cloud"],
-        "hitos": [
-          "Developed core modules for time management and productivity tracking.",
-          "Implemented a real-time notification architecture.",
-          "Engineered reusable, scalable frontend components using Next.js."
-        ]
-      },
-      {
-        "empresa": "Cults - Sketchfab",
-        "cargo": "3D Modeler",
-        "periodo": "2021 - 2022",
-        "descripcion": "Designed high-fidelity 3D models for the Cults platform, optimized for both 3D printing and real-time online visualization.",
+        "cargo": "Independent 3D Modeling",
+        "descripcion": "Created and published 3D assets on Sketchfab and Cults3D.",
+        "empresa": "Cults3D · Sketchfab",
         "logo": "assets/images/projects/cults_logo.png",
-        "stack": ["Blender", "Cults3D", "Sketchfab"],
-        "hitos": [
-          "Created commercial-grade 3D assets for the Cults platform.",
-          "Optimized topology for additive manufacturing (3D printing) and web rendering.",
-          "Achieved consistent sales volume for various models on the platform."
-        ]
-      },
-      {
-        "empresa": "Haramara",
-        "cargo": "Full Stack Developer",
-        "periodo": "2024 - 2025",
-        "descripcion": "Developed a web application for the reservation, purchase, and sale of aquatic activities.",
-        "stack": ["Next.js", "Node.js", "Tailwind CSS", "OVH Cloud"],
-        "hitos": [
-          "Implemented a robust booking and reservation system.",
-          "Designed a complex, responsive front-end interface using Next.js.",
-          "Integrated a User-Enterprise model for activity management."
+        "stack": [
+          "Blender",
+          "3D Modeling"
         ]
       }
     ]
   },
   "skills": {
-    "lenguajes": [
+    "featured": ["C++", "Python", "CUDA", "CGAL", "PyTorch"],
+    "groups": [
       {
-        "name": "Python",
-        "icon": "fab fa-python",
-        "nivel": "Advanced"
+        "title": "Programming",
+        "items": [
+          "C++ and Python (primary)",
+          "CUDA",
+          "JavaScript",
+          "Java"
+        ]
       },
       {
-        "name": "C++",
-        "icon": "fas fa-code",
-        "nivel": "Advanced"
+        "title": "Geometry and Algorithms",
+        "items": [
+          "Computational Geometry",
+          "Spatial Data Structures",
+          "Voronoi Diagrams",
+          "Graph Algorithms",
+          "Adaptive Douglas–Peucker",
+          "Geometric Registration",
+          "Algorithm Analysis"
+        ]
       },
       {
-        "name": "JavaScript",
-        "icon": "fab fa-js",
-        "nivel": "Intermediate"
+        "title": "High-Performance Computing",
+        "items": [
+          "Parallel Computing",
+          "GPU Programming",
+          "Distributed Processing",
+          "Algorithm Optimization"
+        ]
       },
       {
-        "name": "Java",
-        "icon": "fab fa-java",
-        "nivel": "Basic"
+        "title": "Computer Graphics and 3D Vision",
+        "items": [
+          "Ray Tracing",
+          "Path Tracing",
+          "Monte Carlo Integration",
+          "Procedural Generation",
+          "Inverse Kinematics",
+          "OpenGL / WebGL",
+          "Structure from Motion",
+          "Multi-View Stereo"
+        ]
       },
       {
-        "name": "Next.js/React",
-        "icon": "fab fa-react"
-      },
-      {
-        "name": "Flask",
-        "icon": "fas fa-flask"
+        "title": "Machine Learning",
+        "items": [
+          "PyTorch",
+          "Neural Network Implementation",
+          "Supervised Learning",
+          "Reinforcement Learning",
+          "Generative Models",
+          "Hybrid Geometric-Neural Methods"
+        ]
       }
     ],
     "sistemas": [
-      {
-        "name": "Data Structures & Algorithms",
-        "icon": "fas fa-project-diagram"
-      },
-      {
-        "name": "Software Architecture",
-        "icon": "fas fa-sitemap"
-      },
-      {
-        "name": "Computer Graphics (OpenGL/WebGL)",
-        "icon": "fas fa-cube"
-      },
-      {
-        "name": "Database Systems (PostgreSQL, SQLite)",
-        "icon": "fas fa-database"
-      },
-      {
-        "name": "Physics Simulation",
-        "icon": "fas fa-atom"
-      }
-    ],
-    "herramientas": [
-      {
-        "name": "Git",
-        "icon": "fab fa-git-alt"
-      },
-      {
-        "name": "Linux/Unix",
-        "icon": "fab fa-linux"
-      },
-      {
-        "name": "Blender",
-        "icon": "fas fa-cube"
-      },
-      {
-        "name": "Godot",
-        "icon": "fas fa-gamepad"
-      }
+      "CGAL",
+      "COLMAP / PyCOLMAP",
+      "OpenMVS",
+      "Git",
+      "Docker",
+      "Linux",
+      "Blender",
+      "Godot",
+      "CMake"
     ]
   },
   "contacto": {
     "titulo": "Contact",
-    "subtitulo": "Collaboration & Inquiries",
-    "mensaje": "I am amenable to new professional opportunities and academic collaborations. Please do not hesitate to contact me to discuss potential projects or research initiatives.",
+    "subtitulo": "Research & Collaboration",
+    "mensaje": "I’m open to Research Assistant, Research Engineer, and Research Software Engineer roles, as well as academic collaborations and R&D opportunities in geometry, efficient scientific computing, and machine learning.",
     "items": [
       {
         "titulo": "Email",
@@ -210,19 +199,9 @@
         "icono": "fas fa-envelope"
       },
       {
-        "titulo": "Phone",
-        "contenido": "+51 988 770 244",
-        "icono": "fas fa-phone"
-      },
-      {
         "titulo": "Location",
         "contenido": "Lima, Peru",
         "icono": "fas fa-map-marker-alt"
-      },
-      {
-        "titulo": "Availability",
-        "contenido": "Monday to Friday, 9:00 - 22:00",
-        "icono": "fas fa-clock"
       }
     ],
     "formulario": {
@@ -258,7 +237,7 @@
   },
   "footer": {
     "nombre": "César Perales | CdeCasurpie",
-    "descripcion": "César Perales: Programmer and educator dedicated to engineering memorable digital experiences and disseminating knowledge.",
+    "descripcion": "Computer Science graduate focused on geometric algorithms, efficient scientific software, and machine learning for geometry.",
     "copyright": "César Perales | All Rights Reserved",
     "fraseFooter": "Engineered with passion and precision.",
     "redesTitulo": "Let's Connect"
@@ -275,14 +254,9 @@
       "icono": "fab fa-linkedin"
     },
     {
-      "nombre": "Instagram",
-      "url": "https://instagram.com/cesar_perales_20/",
-      "icono": "fab fa-instagram"
-    },
-    {
-      "nombre": "Tiktok",
-      "url": "https://www.tiktok.com/@causa_code",
-      "icono": "fab fa-tiktok"
+      "nombre": "Email",
+      "url": "mailto:c.casurpie@gmail.com",
+      "icono": "fas fa-envelope"
     }
   ]
 }

@@ -1,0 +1,83 @@
+{
+  "authors": [
+    "César Perales",
+    "Melisa Rivera"
+  ],
+  "skills": [
+    "Python",
+    "PyTorch",
+    "ResNet-18",
+    "Knowledge distillation",
+    "PPO",
+    "Reinforcement learning",
+    "Geometric planning",
+    "Hybrid control"
+  ],
+  "content": [
+    {
+      "type": "header",
+      "content": "Problem"
+    },
+    {
+      "type": "text",
+      "content": "Can a racing agent combine geometric planning with a learned fallback while relying only on RGB observations at inference?"
+    },
+    {
+      "type": "header",
+      "content": "Methodology"
+    },
+    {
+      "type": "list",
+      "items": [
+        "VisualD3 estimates motion from the visible HUD and minimap and plans a local route.",
+        "The neural student uses a ResNet-18 with stacked frames and control history, trained by distillation and refined with PPO.",
+        "The Relevo supervisor switches controllers using confidence rather than averaging actions. Privileged simulator data belongs to the training pipeline, not the deployed agent."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "My Contributions"
+    },
+    {
+      "type": "text",
+      "content": "Co-developed Relevo with Melisa Rivera for UTEC’s Deep Learning final project. The architecture and recorded evaluation are team results."
+    },
+    {
+      "type": "header",
+      "content": "Experimental Results"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Relevo completed a solo Lighthouse lap in 35.947 s. In a separate race against four D2 bots, it finished fifth of five in 40.204 s. Both recordings used neural startup without an offline route catalog.",
+        "In independent historical evaluations, the neural student won 36 and completed 95 of 96 D2 races. It completed 48 of 48 D3 races with no wins. These are not hybrid results."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Limitations"
+    },
+    {
+      "type": "text",
+      "content": "The recordings do not establish superiority over baselines. Exact reproduction requires the documented course toolkit and access to the historical student weights; see the repository’s artifact and distribution notes."
+    }
+  ],
+  "resources": [
+    {
+      "label": "Solo lap recording",
+      "url": "https://github.com/CdeCasurpie/hybrid-autonomous-racing-agent-supertuxkart/blob/HEAD/media/relevo-lighthouse-solo.mp4"
+    },
+    {
+      "label": "Race against D2 bots",
+      "url": "https://github.com/CdeCasurpie/hybrid-autonomous-racing-agent-supertuxkart/blob/HEAD/media/relevo-lighthouse-d2.mp4"
+    },
+    {
+      "label": "Architecture",
+      "url": "https://github.com/CdeCasurpie/hybrid-autonomous-racing-agent-supertuxkart/blob/HEAD/docs/arquitectura.md"
+    },
+    {
+      "label": "Artifact and reproducibility notes",
+      "url": "https://github.com/CdeCasurpie/hybrid-autonomous-racing-agent-supertuxkart/blob/HEAD/docs/artefactos.md"
+    }
+  ]
+}

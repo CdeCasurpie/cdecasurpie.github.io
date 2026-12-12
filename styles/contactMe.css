@@ -115,6 +115,7 @@
     color: #fff;
     font-size: 0.9rem;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 /* --- COLUMNA DERECHA: FORMULARIO GLASS --- */

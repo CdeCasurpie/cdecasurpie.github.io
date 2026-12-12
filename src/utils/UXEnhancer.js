@@ -1,7 +1,7 @@
 export class UXEnhancer {
     static init() {
         // Ejecutar los efectos complejos solo en desktop (para no afectar performance/ux móvil)
-        if (window.innerWidth > 1024) {
+        if (matchMedia('(min-width: 1025px) and (pointer: fine)').matches) {
             this.initCustomCursor();
             this.initMagneticButtons();
         }
@@ -21,6 +21,7 @@ export class UXEnhancer {
         
         document.body.appendChild(dot);
         document.body.appendChild(outline);
+        document.body.classList.add('has-custom-cursor');
 
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
@@ -85,6 +86,7 @@ export class UXEnhancer {
             magnetics.forEach(btn => {
                 if(btn.dataset.magneticObserved) return;
                 btn.dataset.magneticObserved = "true";
+                const maxPull = btn.matches('.pc-action-btn, .pc-view-all-btn') ? 8 : Infinity;
 
                 // Agregar transición constante suave para que no teletransporte
                 btn.style.transition = 'transform 0.15s ease-out';
@@ -97,8 +99,8 @@ export class UXEnhancer {
                     const x = e.clientX - rect.left - h;
                     const y = e.clientY - rect.top - v;
                     
-                    const pullX = x * 0.3; // 30% de atracción magnética en X
-                    const pullY = y * 0.3; // 30% de atracción magnética en Y
+                    const pullX = Math.max(-maxPull, Math.min(maxPull, x * 0.3));
+                    const pullY = Math.max(-maxPull, Math.min(maxPull, y * 0.3));
                     
                     btn.style.transform = `translate3d(${pullX}px, ${pullY}px, 0)`;
                 });

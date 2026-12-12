@@ -1,0 +1,85 @@
+{
+  "authors": [
+    "César Perales",
+    "Aaron Camacho"
+  ],
+  "skills": [
+    "Python",
+    "COLMAP",
+    "PyCOLMAP",
+    "OpenMVS",
+    "Sim(3)",
+    "PnP",
+    "Robust optimization",
+    "Docker",
+    "Distributed computing"
+  ],
+  "content": [
+    {
+      "type": "header",
+      "content": "Problem"
+    },
+    {
+      "type": "text",
+      "content": "Reconstructing all images together is computationally expensive at urban scale. Spatial decomposition makes processing independent but leaves each block in a separate coordinate system."
+    },
+    {
+      "type": "header",
+      "content": "Methodology"
+    },
+    {
+      "type": "text",
+      "content": "BlockAlign relocalizes cameras with PnP, estimates Sim(3) transformations using Umeyama’s method, validates candidate links, and performs a graph-based global alignment."
+    },
+    {
+      "type": "header",
+      "content": "My Contributions"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Designed and implemented BlockAlign, including candidate-link validation and global alignment.",
+        "Designed and implemented the distributed processing platform for UTEC’s L507 laboratory and integrated the team’s workflow with shared computing infrastructure.",
+        "Aaron Camacho primarily developed the underlying photogrammetry pipeline."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Experimental Results"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The team captured and reconstructed 27 urban blocks, with up to 12 simultaneous reconstructions.",
+        "BlockAlign accepted 13 of 36 candidate links and automatically connected 12 blocks. Three additional blocks were integrated manually, for 15 in the final model.",
+        "Across accepted links, median position and orientation residuals were 0.244 m and 0.318°, respectively, relative to PnP estimates for held-out validation cameras. These are not absolute geospatial accuracy measurements."
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Limitations"
+    },
+    {
+      "type": "text",
+      "content": "There was no independent external geometric reference, competitive automatic alignment baseline, or controlled comparison with equivalent sequential reconstruction. Ground-level reconstructions showed lower geometric consistency under the evaluated conditions. This was a Capstone Project, not my professional degree thesis."
+    }
+  ],
+  "resources": [
+    {
+      "label": "L507 distributed processing platform",
+      "url": "https://github.com/CdeCasurpie/l507-barranco-platform"
+    },
+    {
+      "label": "Photogrammetry pipeline",
+      "url": "https://github.com/AaronCS25/photogrammetry-pipeline"
+    },
+    {
+      "label": "Public dataset",
+      "url": "https://www.kaggle.com/datasets/casurpie/barranco-3d-drone-phone-videos"
+    },
+    {
+      "label": "Capstone technical report (PDF)",
+      "url": "https://cdecasurpie.github.io/visualizador-de-ebarranco/assets/ReporteFinal.pdf"
+    }
+  ]
+}

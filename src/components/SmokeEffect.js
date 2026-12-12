@@ -35,7 +35,8 @@ export class SmokeEffect {
     }
 
     _shouldRunLiteMode() {
-        return (window.innerWidth <= this.config.mobileBreakpoint) || ('ontouchstart' in window);
+        return window.innerWidth <= this.config.mobileBreakpoint ||
+            !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
     }
 
     render() {

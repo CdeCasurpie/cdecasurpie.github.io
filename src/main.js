@@ -24,11 +24,13 @@ injectCSS('./styles/ux-enhancer.css'); // Nuevos estilos visuales
 // 2. Renderizar Componentes (Esperando datos)
 document.addEventListener('DOMContentLoaded', async () => {
     await DataManager.init();
+    if (!DataManager.isLoaded) return;
     
     Renderer.render(new SmokeEffect(), 'body');
     Renderer.render(new MainLayout(), 'body');
     Renderer.render(new Navbar(), 'body'); 
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 
     // Inicializar mejoras de UX visuales
-    UXEnhancer.init();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) UXEnhancer.init();
 });

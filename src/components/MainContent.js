@@ -28,16 +28,16 @@ export class MainLayout {
         this.footer = new Footer();
 
         // Carga de datos y ordenamiento lógico
-        this.narrativeConfig = DataManager.getScrollNarrative() || [];
-        if (Array.isArray(this.narrativeConfig)) {
-            this.narrativeConfig.sort((a, b) => a.start - b.start);
-        }
+        this.narrativeConfig = DataManager.getScrollNarrative().map(segment => segment.id === 'about'
+            ? { ...segment, text: [segment.text[0], DataManager.getPersonal().descripcionCorta].filter(Boolean) }
+            : { ...segment });
         
         // Cache de referencias DOM
         this.dom = {
             stickyText: null,
             dynamicContainer: null,
             heroTagline: null,
+            heroIntroduction: null,
             heroSocials: null,
             heroActions: null
         };
@@ -121,6 +121,7 @@ export class MainLayout {
         
         if (this.dom.stickyText) {
             this.dom.heroTagline = this.dom.stickyText.querySelector('h2');
+            this.dom.heroIntroduction = this.dom.stickyText.querySelector('.hero-introduction');
             this.dom.heroSocials = this.dom.stickyText.querySelector('.hero-socials');
             this.dom.heroActions = this.dom.stickyText.querySelector('.hero-actions');
         }
@@ -132,27 +133,50 @@ export class MainLayout {
         this.metrics.windowHeight = window.innerHeight;
         this.metrics.contentHeight = this.dom.stickyText.offsetHeight;
         this.metrics.availableSpace = Math.max(0, this.metrics.windowHeight - this.metrics.contentHeight);
+        const { windowHeight } = this.metrics;
+        const sectionTop = id => document.getElementById(id).getBoundingClientRect().top + window.scrollY;
+        for (const segment of this.narrativeConfig) {
+            segment.start = segment.id === 'intro' ? 0 : Math.max(0, sectionTop(segment.id) / windowHeight - 0.65);
+            segment.end = segment.start + 0.35;
+        }
+        this.metrics.narrativeExit = sectionTop('experience') / windowHeight - 0.85;
     }
 
     setupControlLogic() {
+        const sticky = matchMedia(`(min-width: ${ANIMATION_CONFIG.MOBILE_BREAKPOINT + 1}px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)`);
+        let frame = null;
         const handleFrame = () => {
-            // En móvil desactivamos la lógica compleja de sticky
-            if (window.innerWidth <= ANIMATION_CONFIG.MOBILE_BREAKPOINT) return;
-            
+            frame = null;
+            if (!sticky.matches) {
+                this.dom.stickyText.style.transform = '';
+                this.dom.stickyText.inert = false;
+                this.applySecondaryStyles(this.secondaryElements(), 1, 1, 0, 'auto');
+                return;
+            }
+
             // Progreso global (0 = top, 1 = 1 viewport scrolleado, etc.)
             const progress = window.scrollY / this.metrics.windowHeight;
 
+            this.dom.stickyText.inert = progress > this.metrics.narrativeExit + 0.6;
             this.updateHeroParallax(progress);
             this.updateSecondaryElements(progress);
             this.updateNarrativeText(progress);
         };
 
-        window.addEventListener('scroll', handleFrame, { passive: true });
+        window.addEventListener('scroll', () => {
+            if (frame === null) frame = requestAnimationFrame(handleFrame);
+        }, { passive: true });
         
         window.addEventListener('resize', () => {
             this.updateMetrics();
             handleFrame();
         });
+        const resizeObserver = new ResizeObserver(() => {
+            this.updateMetrics();
+            handleFrame();
+        });
+        for (const id of ['home', 'about', 'projects']) resizeObserver.observe(document.getElementById(id));
+        sticky.addEventListener('change', handleFrame);
 
         handleFrame(); // Ejecución inicial
     }
@@ -173,33 +197,24 @@ export class MainLayout {
 
             // 2. Lógica "Scroll Away" al final
             // Obtenemos el punto final de la última narrativa configurada
-            const lastSegment = this.narrativeConfig[this.narrativeConfig.length - 1];
-            
-            if (lastSegment) {
-                const finalEnd = lastSegment.end;
-
-                // Si hemos pasado el final de la última narrativa...
-                if (progress > finalEnd) {
-                    // Calculamos cuántos píxeles nos hemos pasado
-                    const pixelsPast = (progress - finalEnd) * this.metrics.windowHeight;
-                    
-                    // Restamos esos píxeles para que el texto suba visualmente (scrollee con la página)
-                    yPos -= pixelsPast;
-                }
+            if (progress > this.metrics.narrativeExit) {
+                yPos -= (progress - this.metrics.narrativeExit) * this.metrics.windowHeight;
             }
 
             this.dom.stickyText.style.transform = `translate3d(0, ${yPos}px, 0)`;
         }
     }
 
-    updateSecondaryElements(progress) {
-        const { heroTagline, heroSocials, heroActions } = this.dom;
-        if (!heroTagline || !heroSocials || !heroActions) return;
+    secondaryElements() {
+        const { heroTagline, heroIntroduction, heroSocials, heroActions } = this.dom;
+        return [heroTagline, heroIntroduction, heroSocials, heroActions].filter(Boolean);
+    }
 
+    updateSecondaryElements(progress) {
         const { FADE_START, FADE_END, COMPRESSION_FACTOR } = ANIMATION_CONFIG;
 
         if (progress <= FADE_START) {
-            this.applySecondaryStyles([heroTagline, heroSocials, heroActions], 1, 1, 0, 'auto');
+            this.applySecondaryStyles(this.secondaryElements(), 1, 1, 0, 'auto');
             return;
         }
 
@@ -210,7 +225,7 @@ export class MainLayout {
         const blur = localProgress * 5;
         const pointerEvents = opacity < 0.1 ? 'none' : 'auto';
 
-        this.applySecondaryStyles([heroTagline, heroSocials, heroActions], opacity, scale, blur, pointerEvents);
+        this.applySecondaryStyles(this.secondaryElements(), opacity, scale, blur, pointerEvents);
     }
 
     applySecondaryStyles(elements, opacity, scale, blur, pointerEvents) {
@@ -221,7 +236,10 @@ export class MainLayout {
             filter: blur(${blur}px);
             pointer-events: ${pointerEvents};
         `;
-        elements.forEach(el => el.style.cssText = styleString);
+        elements.forEach(el => {
+            el.style.cssText = styleString;
+            el.inert = pointerEvents === 'none';
+        });
     }
 
     updateNarrativeText(progress) {

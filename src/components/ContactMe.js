@@ -59,7 +59,9 @@ export class ContactMe {
                         </div>
                         <div class="cm-info-text">
                             <span class="cm-label">${item.titulo}</span>
-                            <span class="cm-value">${item.contenido}</span>
+                            ${item.titulo.toLowerCase() === 'email'
+                                ? `<a class="cm-value" href="mailto:${item.contenido}">${item.contenido}</a>`
+                                : `<span class="cm-value">${item.contenido}</span>`}
                         </div>
                     </div>
                 `).join('')}

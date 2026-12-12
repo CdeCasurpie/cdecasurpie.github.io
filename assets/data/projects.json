@@ -1,6 +1,101 @@
 {
     "projects": [
         {
+            "id": "geojac",
+            "title": "GeoJAC — Urban Graph Acceleration & Simplification Framework",
+            "featured": true,
+            "featuredOrder": 1,
+            "category": "Computational Geometry · Algorithm Engineering · Spatial Computing",
+            "role": "Research Collaborator / Core Contributor",
+            "excerpt": "An open-source C++/Python framework for simplifying large urban street networks. It decouples graph topology from road metadata so simplification can preserve information needed for analysis.",
+            "highlights": [
+                "Published on PyPI"
+            ],
+            "primaryLabel": "PyPI",
+            "primaryUrl": "https://pypi.org/project/geojac/",
+            "secondaryLabel": "GitHub",
+            "secondaryUrl": "https://github.com/CdeCasurpie/CS5351-acj",
+            "jsonFile": "geojac.json",
+            "coverImage": "./assets/images/projects/research/geojac.svg",
+            "coverAlt": "GeoJAC’s original and topologically simplified example graphs, shown side by side"
+        },
+        {
+            "id": "5",
+            "title": "MISI — Locomotion Lab",
+            "featured": true,
+            "featuredOrder": 2,
+            "category": "Computer Graphics · Procedural Animation · Simulation",
+            "role": "Co-developer and algorithm designer",
+            "excerpt": "A procedural feline controller plans footsteps and adapts to changing terrain. It combines geometric queries and inverse kinematics without relying on prerecorded animations.",
+            "highlights": [
+                "120 Hz procedural controller"
+            ],
+            "primaryLabel": "Project & technical report",
+            "primaryUrl": "https://cdecasurpie.github.io/MISI/",
+            "secondaryLabel": "GitHub",
+            "secondaryUrl": "https://github.com/CdeCasurpie/MISI",
+            "jsonFile": "misi_locomotion_lab.json",
+            "coverImage": "./assets/images/projects/research/misi.jpg",
+            "coverAlt": "MISI’s procedural cat at a terrain edge"
+        },
+        {
+            "id": "meowdeling-barranco",
+            "title": "Meowdeling Barranco",
+            "featured": true,
+            "featuredOrder": 3,
+            "category": "3D Computer Vision · Geometric Registration · Distributed Computing",
+            "role": "Capstone Project — Algorithm and Distributed System Developer",
+            "excerpt": "A distributed photogrammetry system reconstructs urban blocks independently. BlockAlign registers models with different coordinate systems into a shared reconstruction.",
+            "highlights": [
+                "27 urban blocks captured and reconstructed"
+            ],
+            "primaryLabel": "3D project viewer",
+            "primaryUrl": "https://cdecasurpie.github.io/visualizador-de-ebarranco/",
+            "secondaryLabel": "BlockAlign source",
+            "secondaryUrl": "https://github.com/CdeCasurpie/Alineacion-point-cloud",
+            "jsonFile": "meowdeling_barranco.json",
+            "coverImage": "./assets/images/projects/research/barranco.webp",
+            "coverAlt": "Sparse point-cloud reconstruction of the Barranco neighborhood"
+        },
+        {
+            "id": "minecraft-world-generation",
+            "title": "Reprogramming Minecraft World Procedural Generation",
+            "featured": true,
+            "featuredOrder": 4,
+            "category": "Procedural Generation · Computer Graphics · Computational Modeling",
+            "role": "Independent project developer",
+            "excerpt": "A partial Python reimplementation of Minecraft Java 26.3 Overworld terrain generation. A 2D atlas and a 3D explorer show how a seed and spatial coordinates determine predicted terrain.",
+            "highlights": [
+                "850 validation queries across five seeds"
+            ],
+            "primaryLabel": "Terrain project",
+            "primaryUrl": "https://cdecasurpie.github.io/minecraft-procedural-world-generation/",
+            "secondaryLabel": "GitHub",
+            "secondaryUrl": "https://github.com/CdeCasurpie/minecraft-procedural-world-generation",
+            "jsonFile": "minecraft_world_generation.json",
+            "coverImage": "./assets/images/projects/research/minecraft.webp",
+            "coverAlt": "Predicted terrain in the project’s interactive three-dimensional explorer"
+        },
+        {
+            "id": "hybrid-autonomous-racing",
+            "title": "Hybrid Autonomous Racing Agent — SuperTuxKart",
+            "featured": true,
+            "featuredOrder": 5,
+            "category": "Geometric Algorithms · Machine Learning · Hybrid Control",
+            "role": "Co-developer — Deep Learning final project at UTEC",
+            "excerpt": "Relevo combines RGB-based minimap planning with a learned racing policy. A confidence-based supervisor selects which controller has control rather than averaging their outputs.",
+            "highlights": [
+                "Geometric-neural hybrid control"
+            ],
+            "primaryLabel": "GitHub",
+            "primaryUrl": "https://github.com/CdeCasurpie/hybrid-autonomous-racing-agent-supertuxkart",
+            "secondaryLabel": "Evaluation logs",
+            "secondaryUrl": "https://github.com/CdeCasurpie/hybrid-autonomous-racing-agent-supertuxkart/tree/HEAD/results/demo",
+            "jsonFile": "hybrid_autonomous_racing_agent.json",
+            "coverImage": "./assets/images/projects/research/relevo.jpg",
+            "coverAlt": "Recorded Relevo solo lap on Lighthouse with the game HUD and minimap"
+        },
+        {
             "id": "1",
             "title": "Multimodal Database Management System",
             "date": "May 26, 2024",
@@ -12,20 +107,6 @@
             "excerpt": "A comprehensive database system engineered from scratch, implementing five distinct indexing structures (including Sequential File and Extended Hashing). Features both a Command Line Interface (CLI) and a Graphical User Interface (GUI) for query execution and data export to JSON/CSV formats.",
             "jsonFile": "database_system.json",
             "coverImage": "/assets/images/projects/base_datos_multi.png"
-        },
-        {
-            "id": "5",
-            "title": "Procedural Feline Locomotion in Godot",
-            "date": "May 04, 2025",
-            "skills": [
-                "Godot",
-                "Procedural Animation",
-                "Game Development",
-                "3D Modeling"
-            ],
-            "excerpt": "A procedural animation project developed within the Godot Engine, simulating realistic feline kinematics and naturalistic behaviors through programmatic implementation rather than pre-baked assets.",
-            "jsonFile": "procedural_cat.json",
-            "coverImage": "/assets/images/projects/coverGato.png"
         },
         {
             "id": "9",

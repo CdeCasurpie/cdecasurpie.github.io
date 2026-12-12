@@ -185,7 +185,7 @@
 .exp-mini-grid {
     flex: 1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     gap: 15px;
 }
 
@@ -280,6 +280,9 @@
 /* Altura automática de tarjetas específicas */
 .exp-card-caps { flex: 1; }
 .exp-card-superprof { flex: 1.5; }
+.exp-col-left, .exp-col-right, .exp-teaching-stack { min-width: 0; }
+.exp-header-text a { color: inherit; text-underline-offset: .2em; }
+.exp-mini-desc { -webkit-line-clamp: unset; }
 
 /* --- MOBILE RESPONSIVE --- */
 @media screen and (max-width: 1024px) {

@@ -92,6 +92,10 @@
     color: var(--primary-pink);
 }
 
+.edu-info .achievements-list strong { color: var(--primary-pink); }
+#about .card-title { margin-bottom: .85rem; }
+#about .tech-category { margin-bottom: .75rem; }
+
 /* --- TECH CARD --- */
 .tech-category {
     margin-bottom: 25px;
@@ -162,4 +166,9 @@
     .info-card {
         padding: 20px;
     }
+
+    #about { padding-inline: 5%; }
+    #about .about-grid { gap: 1rem; padding: 0; }
+    #about .section-header { padding-bottom: 1.25rem; }
+    #about .section-description { margin-top: .85rem; text-align: left; }
 }

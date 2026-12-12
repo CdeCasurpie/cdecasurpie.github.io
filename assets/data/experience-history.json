@@ -1,0 +1,134 @@
+{
+  "titulo": "Professional Trajectory",
+  "docenciaTitulo": "Academic Instructer",
+  "trabajosTitulo": "Professional Experience",
+  "docencia": [
+    {
+      "id": "caps",
+      "empresa": "CAPS - UTEC",
+      "cargo": "Private Instructor / Academic Tutor",
+      "periodo": "January 2025 - December 2025",
+      "descripcion": "Provided specialized instruction to students in programming and web development, both within the CAPS framework and independently. Focused on establishing an inclusive, rigorous learning environment, tailoring pedagogical strategies to individual student requirements.",
+      "logo": "https://static.wixstatic.com/media/2d543e_fb5ff8f60e094a4aa5a200d16a7b3cf5~mv2.png/v1/fill/w_282,h_218,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/CAPS.png",
+      "stack": [
+        "Algorithm Design",
+        "Python",
+        "Database Systems"
+      ],
+      "hitos": [
+        "Developed comprehensive curricular materials for programming advisory sessions.",
+        "Expanded student base significantly through peer recommendations and academic results."
+      ]
+    },
+    {
+      "id": "superprof",
+      "empresa": "FREELANCE",
+      "subtitulo": "<superprof>",
+      "cargo": "Private Instructor",
+      "periodo": "2022 - Present",
+      "descripcion": "Since 2022, I have provided private instruction in programming and web development across various proficiency levels. My methodology centers on adapting curricula to individual learning curves, fostering both theoretical understanding and practical application.",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-tgUHvmTrZOMI7oLXBkPAUieru7eaC8qeQ&s",
+      "stack": [
+        "Python",
+        "Advanced Algorithms",
+        "Data Structures",
+        "Computer Graphics"
+      ],
+      "hitos": [
+        "Successfully mentored over 50 students.",
+        "Designed personalized study plans tailored to specific academic goals.",
+        "Maintained a high retention rate and student satisfaction score."
+      ]
+    }
+  ],
+  "trabajos": [
+    {
+      "empresa": "Bimarket",
+      "cargo": "Lead Fullstack Developer",
+      "periodo": "Present",
+      "descripcion": "Currently organizing and leading the development team, restructuring the architecture, and pivoting the product. Deployed front-end and back-end services using Railway.",
+      "logo": "assets/images/projects/bimarket_logo.png",
+      "stack": [
+        "React",
+        "Three.js",
+        "Node.js",
+        "Redis",
+        "Railway"
+      ],
+      "hitos": [
+        "Architected and deployed full-stack services via Railway.",
+        "Implemented a Redis queue system for asynchronous 3D sprite generation.",
+        "Developed a dual 3D preview system: a partial sprite-based preview and a real-time 3D preview utilizing OBJ models and Three.js."
+      ]
+    },
+    {
+      "empresa": "BenjiOr",
+      "cargo": "Software Developer",
+      "periodo": "2023 - 2025",
+      "descripcion": "Engineered multiple web, desktop, and mobile solutions for enterprise use, including a comprehensive inventory and sales management system.",
+      "stack": [
+        "JavaScript",
+        "HTML/CSS",
+        "Python",
+        "Flask",
+        "SQLite"
+      ],
+      "hitos": [
+        "Architected a full-stack inventory and sales management system.",
+        "Optimized system performance utilizing advanced programming paradigms.",
+        "Developed cross-platform desktop and mobile applications to meet business requirements."
+      ]
+    },
+    {
+      "empresa": "Mastery Five",
+      "cargo": "Full Stack Developer",
+      "periodo": "2023 - 2024",
+      "descripcion": "Contributed to the full-stack development lifecycle of a productivity and time-management software suite.",
+      "logo": "assets/images/projects/logo-masteryfive.svg",
+      "stack": [
+        "Next.js",
+        "Tailwind CSS",
+        "Google Cloud"
+      ],
+      "hitos": [
+        "Developed core modules for time management and productivity tracking.",
+        "Implemented a real-time notification architecture.",
+        "Engineered reusable, scalable frontend components using Next.js."
+      ]
+    },
+    {
+      "empresa": "Cults - Sketchfab",
+      "cargo": "3D Modeler",
+      "periodo": "2021 - 2022",
+      "descripcion": "Designed high-fidelity 3D models for the Cults platform, optimized for both 3D printing and real-time online visualization.",
+      "logo": "assets/images/projects/cults_logo.png",
+      "stack": [
+        "Blender",
+        "Cults3D",
+        "Sketchfab"
+      ],
+      "hitos": [
+        "Created commercial-grade 3D assets for the Cults platform.",
+        "Optimized topology for additive manufacturing (3D printing) and web rendering.",
+        "Achieved consistent sales volume for various models on the platform."
+      ]
+    },
+    {
+      "empresa": "Haramara",
+      "cargo": "Full Stack Developer",
+      "periodo": "2024 - 2025",
+      "descripcion": "Developed a web application for the reservation, purchase, and sale of aquatic activities.",
+      "stack": [
+        "Next.js",
+        "Node.js",
+        "Tailwind CSS",
+        "OVH Cloud"
+      ],
+      "hitos": [
+        "Implemented a robust booking and reservation system.",
+        "Designed a complex, responsive front-end interface using Next.js.",
+        "Integrated a User-Enterprise model for activity management."
+      ]
+    }
+  ]
+}

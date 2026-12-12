@@ -8,22 +8,22 @@ export class Navbar {
         const logoText = config.logoText || "CP";
         
         const linksHTML = links.map(link => `
-            <span class="nav-item" data-path="${link.path}" data-id="${link.id}">
+            <a class="nav-item" href="${link.path}">
                 ${link.text.toUpperCase()}
-            </span>
+            </a>
         `).join('');
 
         return `
-            <nav>
+            <nav aria-label="Main navigation">
                 <div class="logo">${logoText}</div>
                 
-                <div class="hamburger">
+                <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
-                </div>
+                </button>
 
-                <div class="nav-links">
+                <div class="nav-links" id="nav-links">
                     ${linksHTML}
                 </div>
             </nav>
@@ -33,39 +33,21 @@ export class Navbar {
     mount() {
         const hamburger = document.querySelector('.hamburger');
         const navLinks = document.querySelector('.nav-links');
-        const navItems = document.querySelectorAll('.nav-links span');
-
-        if (hamburger && navLinks) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('active');
-                navLinks.classList.toggle('active');
-                // NOTA: Ya no bloqueamos el scroll del body
-            });
-        }
-
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                const path = item.dataset.path;
-                
-                // Cerrar menú al hacer click
-                if (hamburger && navLinks) {
-                    hamburger.classList.remove('active');
-                    navLinks.classList.remove('active');
-                }
-
-                // Navegación
-                if (path.startsWith('#') || path.startsWith('/#')) {
-                    const targetId = path.includes('#') ? path.split('#')[1] : path;
-                    const element = document.getElementById(targetId);
-                    if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                        window.location.href = path;
-                    }
-                } else {
-                    window.location.href = path;
-                }
-            });
+        const setOpen = open => {
+            hamburger.classList.toggle('active', open);
+            navLinks.classList.toggle('active', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+        };
+        hamburger.addEventListener('click', () => setOpen(!navLinks.classList.contains('active')));
+        navLinks.addEventListener('click', event => {
+            if (event.target.closest('a')) setOpen(false);
+        });
+        hamburger.closest('nav').addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                event.stopPropagation();
+                setOpen(false);
+                hamburger.focus();
+            }
         });
         console.log('[Navbar] Montado');
     }
